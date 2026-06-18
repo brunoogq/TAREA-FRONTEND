@@ -1,19 +1,23 @@
 <template>
-  <q-page style="background: #1a1a2e">
-    <!-- LOGO -->
-    <div class="flex flex-center q-pt-lg">
-      <img
-        src="https://dragonball-api.com/logo.webp"
-        alt="Dragon Ball"
-        style="max-width: 300px"
-      />
+  <q-page class="dragon-ball-bg q-pa-md flex flex-center">
+    
+    <div class="main-container shadow-24 q-pa-xl">
+
+      <div class="text-center q-mb-lg">
+        <div class="text-h4 text-weight-bold text-orange-5 letter-spacing-4">Buscador de Dragon Ball</div>
+      </div>
+
+      <div class="search-wrapper q-mb-xl">
+        <SearchBar @search="filterCharacters" />
+      </div>
+
+      <q-separator dark class="q-mb-xl" color="orange-8" style="opacity: 0.4;" />
+
+      <div class="list-wrapper">
+        <CharacterList :characters="filteredCharacters" :loading="loading" />
+      </div>
+
     </div>
-
-    <!-- BARRA DE BÚSQUEDA -->
-    <SearchBar @search="filterCharacters" />
-
-    <!-- LISTA DE PERSONAJES -->
-    <CharacterList :characters="filteredCharacters" :loading="loading" />
   </q-page>
 </template>
 
@@ -45,3 +49,47 @@ function filterCharacters(query) {
   )
 }
 </script>
+
+<style scoped>
+.dragon-ball-bg {
+  background: radial-gradient(circle, #1a1a2e 0%, #0f0c1b 100%);
+  min-height: 100vh;
+}
+
+.main-container {
+  background: rgba(20, 20, 35, 0.75);
+  backdrop-filter: blur(10px);
+  border: 2px solid #ff9800;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 1200px;
+  box-shadow: 0 0 30px rgba(255, 152, 0, 0.15);
+}
+
+
+.search-wrapper {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 30px;
+  padding: 4px;
+}
+
+.letter-spacing-2 {
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .main-container {
+    padding: 20px !important;
+    border-radius: 10px;
+    border-left: none;
+    border-right: none;
+  }
+  .responsive-logo {
+    width: 240px;
+  }
+}
+</style>

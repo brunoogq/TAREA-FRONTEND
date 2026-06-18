@@ -1,0 +1,1 @@
+import{K as e,O as t,V as n,w as r}from"./key-composition-sEJCwELG.js";import{t as i}from"./QBtn-Cs2AAR-s.js";import{t as a}from"./QPage-BC_mjItO.js";var o={__name:`SecondPage`,setup(o){return(o,s)=>(n(),r(a,{class:`flex flex-center`},{default:e(()=>[t(i,{color:`secondary`,to:`/`,label:`Go to Index Page`,"no-caps":``})]),_:1}))}};export{o as default};
